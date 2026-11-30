@@ -50,7 +50,7 @@ impl    Channel {
         }
     }
 
-    fn  index(self) -> usize {
+    pub fn  index(self) -> usize {
         self as usize
     }
 }
@@ -71,6 +71,7 @@ pub struct  Settings {
     pub text_size: f32,
     pub button_w: f32,
     pub button_h: f32,
+    pub slider_length: f32,
 }
 
 impl    Default for Settings {
@@ -81,6 +82,7 @@ impl    Default for Settings {
             text_size: 1.0,
             button_w: 1.0,
             button_h: 1.0,
+            slider_length: 1.0,
         }
     }
 }
@@ -202,6 +204,7 @@ impl    AppState {
                     break;
                 }
                 NetEvent::Line(line) => {
+                    eprintln!("recv: {line}");
                     if let Some(rest) = line.strip_prefix("EVT ") {
                         let mut parts = rest.splitn(4, ' ');
                         if let (Some(scope), Some("CHAT"), Some(user), Some(text)) =
