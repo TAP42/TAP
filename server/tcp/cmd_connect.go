@@ -16,7 +16,7 @@ func handleConnect(sess *session, name string, state *game.State) {
 		sess.reply(invalidName)
 		return
 	}
-	player, err := state.Players.Add(name)
+	player, err := state.Players.Add(name, sess.outbox)
 	if err != nil {
 		sess.reply(nameInUse)
 		return

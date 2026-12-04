@@ -18,14 +18,15 @@ func newRegistry() *Registry {
 	return &Registry{players: make(map[string]*Player)}
 }
 
-// Add registers a new player under name, or fails if the name is taken.
-func (r *Registry) Add(name string) (*Player, error) {
+// Add registers a new player under name, who receives their lines
+// through outbox, or fails if the name is taken.
+func (r *Registry) Add(name string, outbox chan<- string) (*Player, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if _, present := r.players[name]; present {
 		return nil, ErrNameInUse
 	}
-	player := &Player{Name: name, room: startRoom}
+	player := &Player{Name: name, room: startRoom, outbox: outbox}
 	r.players[name] = player
 	return player, nil
 }
