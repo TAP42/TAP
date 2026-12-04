@@ -36,6 +36,9 @@ func handlePlayerCommand(
 		return handleLook(sess, state)
 	case "MOVE":
 		return handleMove(sess, args, state)
+	case "CHAT":
+		handleChat(sess, args, state)
+		return nil
 	default:
 		sess.reply(unknownCommand)
 		return nil

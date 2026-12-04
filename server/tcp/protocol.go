@@ -11,18 +11,23 @@ const (
 	// Defined by RFC 42TAP.
 	greeting       = "OK hello proto=1"
 	byeReply       = "OK bye"
+	okReply        = "OK"
 	nameInUse      = "ERR 201 NAME_IN_USE"
 	connectedReply = "OK connected"
 	noExit         = "ERR 301 NO_EXIT"
+	notInGroup     = "ERR 401 NOT_IN_GROUP"
 	// movedPrefix starts a MOVE reply; the new room ID follows it.
 	movedPrefix = "OK room="
 
 	// Not in the RFC: unknown command, command before CONNECT,
-	// CONNECT sent twice, or a bad name.
+	// CONNECT sent twice, a bad name, an unknown CHAT scope or an
+	// empty CHAT message.
 	unknownCommand   = "ERR 400 UNKNOWN_COMMAND"
 	noConnected      = "ERR 400 NOT_CONNECTED"
 	alreadyConnected = "ERR 400 ALREADY_CONNECTED"
 	invalidName      = "ERR 400 INVALID_NAME"
+	invalidScope     = "ERR 400 INVALID_SCOPE"
+	emptyMessage     = "ERR 400 EMPTY_MESSAGE"
 )
 
 // parseCommand splits a line into an upper-case command and its arguments.
