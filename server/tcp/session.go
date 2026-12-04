@@ -2,6 +2,8 @@ package tcp
 
 import (
 	"bufio"
+	"errors"
+	"io"
 	"log"
 	"net"
 
@@ -32,7 +34,7 @@ func handleConnection(conn net.Conn, state *game.State) {
 	for {
 		message, err := reader.ReadString('\n')
 		if err != nil {
-			log.Printf("read: %v", err)
+			logReadEnd(conn, err)
 			return
 		}
 		command, args := parseCommand(message)
@@ -57,4 +59,14 @@ func (sess *session) leave(players *game.Registry) {
 	if sess.player != nil {
 		players.Remove(sess.player.Name)
 	}
+}
+
+// logReadEnd logs why the client stopped sending: a clean disconnect
+// (EOF) or a real network error.
+func logReadEnd(conn net.Conn, err error) {
+	if errors.Is(err, io.EOF) {
+		log.Printf("%s disconnected", conn.RemoteAddr())
+		return
+	}
+	log.Printf("read from %s: %v", conn.RemoteAddr(), err)
 }
