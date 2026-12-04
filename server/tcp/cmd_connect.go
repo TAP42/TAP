@@ -7,17 +7,20 @@ import (
 )
 
 // handleConnect gives the session a player name, once, if the name is free.
-func handleConnect(sess *session, name string, state *game.State) error {
+func handleConnect(sess *session, name string, state *game.State) {
 	if sess.player != nil {
-		return writeLine(sess.conn, alreadyConnected)
+		sess.reply(alreadyConnected)
+		return
 	}
 	if name == "" || strings.ContainsAny(name, " \t") {
-		return writeLine(sess.conn, invalidName)
+		sess.reply(invalidName)
+		return
 	}
 	player, err := state.Players.Add(name)
 	if err != nil {
-		return writeLine(sess.conn, nameInUse)
+		sess.reply(nameInUse)
+		return
 	}
 	sess.player = player
-	return writeLine(sess.conn, connectedReply)
+	sess.reply(connectedReply)
 }

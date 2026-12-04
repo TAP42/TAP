@@ -29,7 +29,8 @@ func handleLook(sess *session, state *game.State) error {
 	if err != nil {
 		return fmt.Errorf("encode LOOK reply: %w", err)
 	}
-	return writeLine(sess.conn, "OK "+string(data))
+	sess.reply("OK " + string(data))
+	return nil
 }
 
 // newLookReply copies a game view into the shape the RFC expects.

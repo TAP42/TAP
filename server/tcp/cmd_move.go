@@ -14,10 +14,12 @@ func handleMove(sess *session, args string, state *game.State) error {
 	direction := strings.ToLower(strings.TrimSpace(args))
 	room, err := state.Move(sess.player, direction)
 	if errors.Is(err, game.ErrNoExit) {
-		return writeLine(sess.conn, noExit)
+		sess.reply(noExit)
+		return nil
 	}
 	if err != nil {
 		return fmt.Errorf("move player: %w", err)
 	}
-	return writeLine(sess.conn, movedPrefix+room)
+	sess.reply(movedPrefix + room)
+	return nil
 }

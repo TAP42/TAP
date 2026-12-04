@@ -11,19 +11,33 @@ func handleCommand(
 ) (bool, error) {
 	switch command {
 	case "QUIT":
-		return true, writeLine(sess.conn, byeReply)
+		sess.reply(byeReply)
+		return true, nil
 	case "CONNECT":
-		return false, handleConnect(sess, args, state)
+		handleConnect(sess, args, state)
+		return false, nil
 	}
 	if sess.player == nil {
-		return false, writeLine(sess.conn, noConnected)
+		sess.reply(noConnected)
+		return false, nil
 	}
+	return false, handlePlayerCommand(sess, command, args, state)
+}
+
+// handlePlayerCommand answers a command that needs a connected player.
+func handlePlayerCommand(
+	sess *session,
+	command string,
+	args string,
+	state *game.State,
+) error {
 	switch command {
 	case "LOOK":
-		return false, handleLook(sess, state)
+		return handleLook(sess, state)
 	case "MOVE":
-		return false, handleMove(sess, args, state)
+		return handleMove(sess, args, state)
 	default:
-		return false, writeLine(sess.conn, unknownCommand)
+		sess.reply(unknownCommand)
+		return nil
 	}
 }
