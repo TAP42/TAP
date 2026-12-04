@@ -21,6 +21,8 @@ func handleCommand(
 	switch command {
 	case "LOOK":
 		return false, handleLook(sess, state)
+	case "MOVE":
+		return false, handleMove(sess, args, state)
 	default:
 		return false, writeLine(sess.conn, unknownCommand)
 	}

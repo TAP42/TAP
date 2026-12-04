@@ -13,6 +13,9 @@ const (
 	byeReply       = "OK bye"
 	nameInUse      = "ERR 201 NAME_IN_USE"
 	connectedReply = "OK connected"
+	noExit         = "ERR 301 NO_EXIT"
+	// movedPrefix starts a MOVE reply; the new room ID follows it.
+	movedPrefix = "OK room="
 
 	// Not in the RFC: unknown command, command before CONNECT,
 	// CONNECT sent twice, or a bad name.
