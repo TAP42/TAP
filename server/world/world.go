@@ -60,7 +60,7 @@ func Load(path string) (*World, error) {
 	//nolint:gosec // path is chosen by the server operator, not by a client.
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fmt.Errorf("read world %w", err)
+		return nil, fmt.Errorf("read world: %w", err)
 	}
 	var file File
 	if err := yaml.Unmarshal(data, &file); err != nil {
