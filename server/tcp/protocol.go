@@ -6,18 +6,28 @@ import (
 	"strings"
 )
 
-// Protocol lines sent by the server (RFC 42TAP).
+// Protocol lines sent by the server.
 const (
+	// Defined by RFC 42TAP.
 	greeting       = "OK hello proto=1"
 	byeReply       = "OK bye"
-	unknownCommand = "ERR 400 UNKNOWN_COMMAND"
+	okReply        = "OK"
 	nameInUse      = "ERR 201 NAME_IN_USE"
 	connectedReply = "OK connected"
-	noConnected    = "ERR 400 NOT_CONNECTED"
+	noExit         = "ERR 301 NO_EXIT"
+	notInGroup     = "ERR 401 NOT_IN_GROUP"
+	// movedPrefix starts a MOVE reply; the new room ID follows it.
+	movedPrefix = "OK room="
 
-	// Not in the RFC: CONNECT sent twice, or with a bad name.
+	// Not in the RFC: unknown command, command before CONNECT,
+	// CONNECT sent twice, a bad name, an unknown CHAT scope or an
+	// empty CHAT message.
+	unknownCommand   = "ERR 400 UNKNOWN_COMMAND"
+	noConnected      = "ERR 400 NOT_CONNECTED"
 	alreadyConnected = "ERR 400 ALREADY_CONNECTED"
 	invalidName      = "ERR 400 INVALID_NAME"
+	invalidScope     = "ERR 400 INVALID_SCOPE"
+	emptyMessage     = "ERR 400 EMPTY_MESSAGE"
 )
 
 // parseCommand splits a line into an upper-case command and its arguments.
@@ -30,39 +40,4 @@ func parseCommand(message string) (string, string) {
 func writeLine(conn net.Conn, line string) error {
 	_, err := fmt.Fprintf(conn, "%s\n", line)
 	return err
-}
-
-// handleCommand answers one command and reports whether the client leaves.
-func handleCommand(
-	sess *session,
-	command string,
-	args string,
-	players *registry,
-) (bool, error) {
-	switch command {
-	case "QUIT":
-		return true, writeLine(sess.conn, byeReply)
-	case "CONNECT":
-		return false, handleConnect(sess, args, players)
-	}
-	if sess.player == nil {
-		return false, writeLine(sess.conn, noConnected)
-	}
-	return false, writeLine(sess.conn, unknownCommand)
-}
-
-// handleConnect gives the session a player name, once, if the name is free.
-func handleConnect(sess *session, name string, players *registry) error {
-	if sess.player != nil {
-		return writeLine(sess.conn, alreadyConnected)
-	}
-	if name == "" || strings.ContainsAny(name, " \t") {
-		return writeLine(sess.conn, invalidName)
-	}
-	player, err := players.add(name, sess.conn)
-	if err != nil {
-		return writeLine(sess.conn, nameInUse)
-	}
-	sess.player = player
-	return writeLine(sess.conn, connectedReply)
 }
