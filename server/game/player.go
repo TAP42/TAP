@@ -2,14 +2,16 @@ package game
 
 import "log"
 
-// Player is someone in the game: their name, the room they are in and
-// the outbox their connection sends from. The room is guarded by the
-// registry lock: read and write it only through Registry methods. The
-// outbox belongs to the connection, which closes it only after the
-// player has left the registry.
+// Player is someone in the game: their name, the room they are in, the
+// group they belong to and the outbox their connection sends from. The
+// room and the group are guarded by the registry lock: read and write
+// them only through Registry methods. The outbox belongs to the
+// connection, which closes it only after the player has left the
+// registry.
 type Player struct {
 	Name   string
 	room   string
+	group  *Group // nil when not in a group
 	outbox chan<- string
 }
 

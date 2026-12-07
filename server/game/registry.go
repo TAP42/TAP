@@ -6,8 +6,9 @@ import (
 
 // Registry holds every connected player, indexed by name.
 type Registry struct {
-	mu      sync.Mutex
-	players map[string]*Player
+	mu          sync.Mutex
+	players     map[string]*Player
+	nextGroupID int // last group number handed out
 }
 
 // startRoom is where every new player appears.

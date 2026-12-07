@@ -16,20 +16,25 @@ const (
 	connectedReply = "OK connected"
 	noExit         = "ERR 301 NO_EXIT"
 	notInGroup     = "ERR 401 NOT_IN_GROUP"
+	alreadyInGroup = "ERR 402 ALREADY_IN_GROUP"
 	// movedPrefix starts a MOVE reply; the new room ID follows it.
 	movedPrefix = "OK room="
 	// playersPrefix starts a WHO reply; the player count follows it.
 	playersPrefix = "OK players="
+	// groupPrefix starts a GROUP CREATE or JOIN reply; the group ID
+	// follows it.
+	groupPrefix = "OK group="
 
 	// Not in the RFC: unknown command, command before CONNECT,
-	// CONNECT sent twice, a bad name, an unknown CHAT scope or an
-	// empty CHAT message.
-	unknownCommand   = "ERR 400 UNKNOWN_COMMAND"
-	noConnected      = "ERR 400 NOT_CONNECTED"
-	alreadyConnected = "ERR 400 ALREADY_CONNECTED"
-	invalidName      = "ERR 400 INVALID_NAME"
-	invalidScope     = "ERR 400 INVALID_SCOPE"
-	emptyMessage     = "ERR 400 EMPTY_MESSAGE"
+	// CONNECT sent twice, a bad name, an unknown CHAT scope, an
+	// empty CHAT message or an unknown GROUP action.
+	unknownCommand     = "ERR 400 UNKNOWN_COMMAND"
+	noConnected        = "ERR 400 NOT_CONNECTED"
+	alreadyConnected   = "ERR 400 ALREADY_CONNECTED"
+	invalidName        = "ERR 400 INVALID_NAME"
+	invalidScope       = "ERR 400 INVALID_SCOPE"
+	emptyMessage       = "ERR 400 EMPTY_MESSAGE"
+	unknownGroupAction = "ERR 400 UNKNOWN_GROUP_ACTION"
 )
 
 // parseCommand splits a line into an upper-case command and its arguments.

@@ -39,6 +39,8 @@ func handlePlayerCommand(
 	case "CHAT":
 		handleChat(sess, args, state)
 		return nil
+	case "GROUP":
+		return handleGroup(sess, args, state)
 	case "WHO":
 		handleWho(sess, state)
 		return nil
