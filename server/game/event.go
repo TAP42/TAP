@@ -11,3 +11,15 @@ func roomChatEvent(name, message string) string {
 func globalChatEvent(name, message string) string {
 	return "EVT GLOBAL CHAT " + name + " " + message
 }
+
+// roomEnterEvent is the line the others in a room get when name
+// arrives in it (RFC 42TAP 6.2.1).
+func roomEnterEvent(name string) string {
+	return "EVT ROOM PRESENCE ENTER " + name
+}
+
+// roomLeaveEvent is the line the others in a room get when name
+// leaves it (RFC 42TAP 6.2.1).
+func roomLeaveEvent(name string) string {
+	return "EVT ROOM PRESENCE LEAVE " + name
+}

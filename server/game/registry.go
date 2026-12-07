@@ -19,7 +19,8 @@ func newRegistry() *Registry {
 }
 
 // Add registers a new player under name, who receives their lines
-// through outbox, or fails if the name is taken.
+// through outbox, or fails if the name is taken. The others in the
+// start room are told the player arrived.
 func (r *Registry) Add(name string, outbox chan<- string) (*Player, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -28,14 +29,21 @@ func (r *Registry) Add(name string, outbox chan<- string) (*Player, error) {
 	}
 	player := &Player{Name: name, room: startRoom, outbox: outbox}
 	r.players[name] = player
+	r.sendRoomLocked(startRoom, player, roomEnterEvent(name))
 	return player, nil
 }
 
-// Remove frees the name of a player who left.
+// Remove frees the name of a player who left and tells the others in
+// their room.
 func (r *Registry) Remove(name string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	player, present := r.players[name]
+	if !present {
+		return
+	}
 	delete(r.players, name)
+	r.sendRoomLocked(player.room, nil, roomLeaveEvent(name))
 }
 
 // NamesIn returns the names of the players currently in room.

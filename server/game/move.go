@@ -10,7 +10,8 @@ func (s *State) Move(player *Player, direction string) (string, error) {
 }
 
 // move is Move for the registry: it reads and changes the room of
-// player under r.mu, so it never races with Look or NamesIn.
+// player under r.mu, so it never races with Look or NamesIn, and tells
+// both rooms under the same lock.
 func (r *Registry) move(
 	player *Player,
 	locations map[string]world.Location,
@@ -23,6 +24,8 @@ func (r *Registry) move(
 	if !ok {
 		return "", ErrNoExit
 	}
+	r.sendRoomLocked(player.room, player, roomLeaveEvent(player.Name))
 	player.room = destination
+	r.sendRoomLocked(destination, player, roomEnterEvent(player.Name))
 	return destination, nil
 }
