@@ -1,5 +1,7 @@
 package game
 
+import "strconv"
+
 // roomChatEvent is the line the others in the room get when name says
 // message (RFC 42TAP 6.2.1).
 func roomChatEvent(name, message string) string {
@@ -22,4 +24,10 @@ func roomEnterEvent(name string) string {
 // leaves it (RFC 42TAP 6.2.1).
 func roomLeaveEvent(name string) string {
 	return "EVT ROOM PRESENCE LEAVE " + name
+}
+
+// statsEvent is the line players get when the number of connected
+// players changes to count (RFC 42TAP 6.2.2).
+func statsEvent(count int) string {
+	return "EVT STATS players=" + strconv.Itoa(count)
 }

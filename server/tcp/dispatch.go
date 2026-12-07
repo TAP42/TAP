@@ -39,6 +39,9 @@ func handlePlayerCommand(
 	case "CHAT":
 		handleChat(sess, args, state)
 		return nil
+	case "WHO":
+		handleWho(sess, state)
+		return nil
 	default:
 		sess.reply(unknownCommand)
 		return nil

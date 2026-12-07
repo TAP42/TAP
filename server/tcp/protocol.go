@@ -18,6 +18,8 @@ const (
 	notInGroup     = "ERR 401 NOT_IN_GROUP"
 	// movedPrefix starts a MOVE reply; the new room ID follows it.
 	movedPrefix = "OK room="
+	// playersPrefix starts a WHO reply; the player count follows it.
+	playersPrefix = "OK players="
 
 	// Not in the RFC: unknown command, command before CONNECT,
 	// CONNECT sent twice, a bad name, an unknown CHAT scope or an
