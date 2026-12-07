@@ -12,3 +12,7 @@ var ErrNoExit = errors.New("no exit in that direction")
 // ErrAlreadyInGroup is returned when a player who is in a group tries
 // to create or join another.
 var ErrAlreadyInGroup = errors.New("already in a group")
+
+// ErrNotInGroup is returned when a player who is in no group tries a
+// group action.
+var ErrNotInGroup = errors.New("not in a group")

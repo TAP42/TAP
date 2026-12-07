@@ -19,3 +19,13 @@ func (r *Registry) sendAllLocked(except *Player, line string) {
 		}
 	}
 }
+
+// sendGroupLocked sends line to every member of group except except,
+// which may be nil to reach them all. The caller must hold r.mu.
+func (r *Registry) sendGroupLocked(group *Group, except *Player, line string) {
+	for member := range group.members {
+		if member != except {
+			member.send(line)
+		}
+	}
+}

@@ -36,14 +36,18 @@ func (r *Registry) Add(name string, outbox chan<- string) (*Player, error) {
 	return player, nil
 }
 
-// Remove frees the name of a player who left, tells the others in
-// their room and gives everyone the new player count.
+// Remove frees the name of a player who left, takes them out of their
+// group, tells the others in their room and gives everyone the new
+// player count.
 func (r *Registry) Remove(name string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	player, present := r.players[name]
 	if !present {
 		return
+	}
+	if player.group != nil {
+		r.leaveGroupLocked(player)
 	}
 	delete(r.players, name)
 	r.sendRoomLocked(player.room, nil, roomLeaveEvent(name))
@@ -55,22 +59,4 @@ func (r *Registry) Count() int {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	return len(r.players)
-}
-
-// NamesIn returns the names of the players currently in room.
-func (r *Registry) NamesIn(room string) []string {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	return r.namesInLocked(room)
-}
-
-// namesInLocked is NamesIn for callers that already hold r.mu.
-func (r *Registry) namesInLocked(room string) []string {
-	names := []string{}
-	for _, user := range r.players {
-		if user.room == room {
-			names = append(names, user.Name)
-		}
-	}
-	return names
 }

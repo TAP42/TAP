@@ -37,3 +37,21 @@ func (r *Registry) surroundings(player *Player) (string, []string) {
 	defer r.mu.Unlock()
 	return player.room, r.namesInLocked(player.room)
 }
+
+// NamesIn returns the names of the players currently in room.
+func (r *Registry) NamesIn(room string) []string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.namesInLocked(room)
+}
+
+// namesInLocked is NamesIn for callers that already hold r.mu.
+func (r *Registry) namesInLocked(room string) []string {
+	names := []string{}
+	for _, user := range r.players {
+		if user.room == room {
+			names = append(names, user.Name)
+		}
+	}
+	return names
+}
